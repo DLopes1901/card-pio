@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    
+    <title>Cardápio Burger King</title>
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            --text: #2C2C2C;
+            --card: #FFFFFF;
+            --primary: #D32F2F;
+            --accent: #FFB300;
+            --red: #D62300;
+            --yellow: #FFB81C;
+        }
+
+        body.dark {
+            --text: #EEEEEE;
+            --card: #2A2A2A;
+            --primary: #E53935;
+            --accent: #FFA000;
+            --red: #990000;
+            --yellow: #CC8800;
+        }
+
+        /* General body styling - ALTERADO */
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif; /* FONTE ALTERADA */
+            color: var(--text);
+            transition: all 0.3s ease;
+            background-color: #f7f5f2; /* FUNDO ALTERADO */
+        }
+
+        /* ALTERADO */
+        body.dark {
+            background-color: #1c1c1c; /* FUNDO ALTERADO PARA MODO ESCURO */
+        }
+
+        /* Header styling */
+        header {
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        #search {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            margin-left: auto;
+            width: 200px;
+        }
+
+        .menu-toggle {
+            font-size: 28px;
+            cursor: pointer;
+            display: none;
+            color: #FFFFFF;
+        }
+
+        #toggleTheme {
+            font-size: 20px;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-left: 15px;
+        }
+
+        #toggleTheme:hover {
+            transform: scale(1.2);
+        }
+
+        /* Navigation menu styling */
+        nav {
+            background: var(--card);
+            padding: 10px 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Main content area */
+        main {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cardapio-section {
+            margin-bottom: 40px;
+        }
+
+        /* TÍTULO DA SEÇÃO - COMPLETAMENTE ALTERADO */
+        .cardapio-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--card);
+            color: var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: none;
+            text-shadow: none;
+        }
+
+        /* LAYOUT EM GRID - ADICIONADO */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Menu item styling - ALTERADO */
+        .item {
+            background: var(--card);
+            padding: 20px;
+            margin-bottom: 0; /* O gap do grid cuida do espaçamento */
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .item-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .item-image:hover {
+            transform: scale(1.1);
+        }
+        
+        .item-details {
+            flex-grow: 1;
+        }
+
+        /* TÍTULOS DOS ITENS - ALTERADO */
+        .item h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0 0 10px;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .item p {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            color: var(--text);
+            max-width: 400px;
+        }
+
+        .item span {
+            font-weight: bold;
+            display: block;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+            color: var(--text);
+            transform: scale(1.05);
+        }
+
+        .add-to-cart.animate {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1.05); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Cart and checkout styling */
+        #cart {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ITEM DO CARRINHO - ALTERADO */
+        #cart-items .cart-item {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        body.dark #cart-items .cart-item {
+            background: #333;
+            border-left-color: var(--accent);
+        }
+
+        #cart-items .cart-item span {
+            font-weight: bold;
+        }
+
+        #clear-cart, #checkout {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+
+        #clear-cart:hover, #checkout:hover {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        #payment-options {
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .payment-method {
+            background: var(--accent);
+            color: var(--text);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .payment-method:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* Responsive design */
+        @media (min-width: 600px) {
+            .item {
+                /* A direção da linha já é padrão no grid, mas mantemos para garantir */
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                background: var(--card);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            header {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            #search {
+                width: calc(100% - 80px);
+                margin: 10px 0;
+                order: 3;
+            }
+
+            .logo {
+                height: 40px;
+            }
+
+            .cardapio-section h2 {
+                font-size: 2rem;
+            }
+            
+            .item h3 {
+                font-size: 1.2rem;
+            }
+
+            .item span {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Burger_King_logo_2020.png" alt="Burger King Logo" class="logo">
+        <div class="menu-toggle" id="menuToggle">&#9776;</div>
+        <button id="toggleTheme" title="Alternar tema">🌙</button>
+        <input type="text" id="search" placeholder="Pesquisar itens...">
+    </header>
+    <nav id="navMenu">
+        <ul>
+            <li><a href="#burgers">Hambúrgueres</a></li>
+            <li><a href="#sobremesas">Sobremesas</a></li>
+            <li><a href="#bebidas">Bebidas</a></li>
+            <li><a href="#cart">Carrinho</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="burgers" class="cardapio-section">
+            <h2>Hambúrgueres</h2>
+            <div class="grid-container">
+                <div class="item">
+                    <img src="./img/whopper.png" alt="Whopper" class="item-image">
+                    <h3>Whopper</h3>
+                    <p>Carne grelhada, alface, tomate, cebola, picles, maionese e ketchup em pão com gergelim</p>
+                    <span>R$ 27,20</span>
+                    <button class="add-to-cart" data-name="Whopper" data-price="27.20" data-image="./img/whopper.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Whopper-Rodeio.png" alt="Whopper Rodeio" class="item-image">
+                    <h3>Whopper Rodeio</h3>
+                    <p>Carne grelhada, onion rings, molho barbecue, alface, tomate e maionese</p>
+                    <span>R$ 33,92</span>
+                    <button class="add-to-cart" data-name="Whopper Rodeio" data-price="33.92" data-image="./img/Whopper-Rodeio.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/whopper-bbq-bacon.png" alt="Whopper Barbecue Bacon" class="item-image">
+                    <h3>Whopper Barbecue Bacon</h3>
+                    <p>Carne grelhada, bacon, molho barbecue, alface, tomate e maionese</p>
+                    <span>R$ 33,43</span>
+                    <button class="add-to-cart" data-name="Whopper Barbecue Bacon" data-price="33.43" data-image="./img/whopper-bbq-bacon.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/maga-stacker-cheddar.png" alt="Mega Stacker Cheddar 2.0" class="item-image">
+                    <h3>Mega Stacker Cheddar 2.0</h3>
+                    <p>Duas carnes grelhadas, queijo cheddar, bacon, alface e molho especial</p>
+                    <span>R$ 41,87</span>
+                    <button class="add-to-cart" data-name="Mega Stacker Cheddar 2.0" data-price="41.87" data-image="./img/maga-stacker-cheddar.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/rebel-whopper.jpg" alt="Rebel Whopper" class="item-image">
+                    <h3>Rebel Whopper</h3>
+                    <p>Hambúrguer de origem vegetal, alface, tomate, cebola, picles e maionese</p>
+                    <span>R$ 28,47</span>
+                    <button class="add-to-cart" data-name="Rebel Whopper" data-price="28.47" data-image="./img/rebel-whopper.jpg">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/cheddar_dp_crispy.png" alt="Cheddar Duplo" class="item-image">
+                    <h3>Cheddar Duplo</h3>
+                    <p>Duas carnes grelhadas, queijo cheddar, cebola e molho especial</p>
+                    <span>R$ 24,20</span>
+                    <button class="add-to-cart" data-name="Cheddar Duplo" data-price="24.20" data-image="./img/cheddar_dp_crispy.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Stacker_Duplo_Bacon-thumb-cupom-m-d.png" alt="Cheeseburger Duplo com Bacon" class="item-image">
+                    <h3>Cheeseburger Duplo com Bacon</h3>
+                    <p>Duas carnes grelhadas, bacon, queijo, ketchup, mostarda e picles</p>
+                    <span>R$ 25,59</span>
+                    <button class="add-to-cart" data-name="Cheeseburger Duplo com Bacon" data-price="25.59" data-image="./img/Stacker_Duplo_Bacon-thumb-cupom-m-d.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Whopper-Furioso.png" alt="Whopper Furioso" class="item-image">
+                    <h3>Whopper Furioso</h3>
+                    <p>Carne grelhada, pimenta jalapeño, molho furioso, alface e tomate</p>
+                    <span>R$ 33,00</span>
+                    <button class="add-to-cart" data-name="Whopper Furioso" data-price="33.00" data-image="./img/Whopper-Furioso.png">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobremesas" class="cardapio-section">
+            <h2>Sobremesas</h2>
+            <div class="grid-container">
+                <div class="item">
+                    <img src="./img/site_BK_Mix_com_NUTELLA2.png" alt="BK Mix com Nutella" class="item-image">
+                    <h3>BK Mix com Nutella</h3>
+                    <p>Sorvete com Nutella e pedaços crocantes</p>
+                    <span>R$ 15,90</span>
+                    <button class="add-to-cart" data-name="BK Mix com Nutella" data-price="15.90" data-image="./img/site_BK_Mix_com_NUTELLA2.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Nova-Embalagem_Shake-Crocante_Externa.png" alt="Shake de Chocolate" class="item-image">
+                    <h3>Shake de Chocolate</h3>
+                    <p>Shake cremoso de chocolate</p>
+                    <span>R$ 13,90</span>
+                    <button class="add-to-cart" data-name="Shake de Chocolate" data-price="13.90" data-image="./img/Nova-Embalagem_Shake-Crocante_Externa.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Brownie-Chocolate-thumb_2021-09-16-112352_jrdr.png" alt="BK Brownie Brigadeiro" class="item-image">
+                    <h3>BK Brownie Brigadeiro</h3>
+                    <p>Brownie com cobertura de brigadeiro</p>
+                    <span>R$ 8,94</span>
+                    <button class="add-to-cart" data-name="BK Brownie Brigadeiro" data-price="8.94" data-image="./img/Brownie-Chocolate-thumb_2021-09-16-112352_jrdr.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/site_Casquinha_doce_de_leite.png" alt="Casquinha Recheada com Doce de Leite" class="item-image">
+                    <h3>Casquinha Recheada com Doce de Leite</h3>
+                    <p>Casquinha de baunilha com recheio de doce de leite</p>
+                    <span>R$ 10,00</span>
+                    <button class="add-to-cart" data-name="Casquinha Recheada com Doce de Leite" data-price="10.00" data-image="./img/site_Casquinha_doce_de_leite.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Nova-Embalagem_Shake-Morango_Externa.png" alt="Shake Oreo Morango" class="item-image">
+                    <h3>Shake Morango</h3>
+                    <p>Shake cremoso sabor morango</p>
+                    <span>R$ 13,30</span>
+                    <button class="add-to-cart" data-name="Shake Oreo Morango" data-price="13.30" data-image="./img/Nova-Embalagem_Shake-Morango_Externa.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/site_BK_Mix_ovomaltine.png" alt="BK Mix Ovomaltine" class="item-image">
+                    <h3>BK Mix Ovomaltine</h3>
+                    <p>Sorvete com Ovomaltine e pedaços crocantes</p>
+                    <span>R$ 12,90</span>
+                    <button class="add-to-cart" data-name="BK Mix Ovomaltine" data-price="12.90" data-image="./img/site_BK_Mix_ovomaltine.png">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="bebidas" class="cardapio-section">
+            <h2>Bebidas</h2>
+            <div class="grid-container">
+                <div class="item">
+                    <img src="./img/cardápio_pepsi_novologopepsi_externa.png" alt="Pepsi 350ml" class="item-image">
+                    <h3>Pepsi 350ml</h3>
+                    <p>Refrigerante Pepsi lata 350ml</p>
+                    <span>R$ 12,78</span>
+                    <button class="add-to-cart" data-name="Pepsi 350ml" data-price="12.78" data-image="./img/cardápio_pepsi_novologopepsi_externa.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/cardápio_guarana_externa.png" alt="Guaraná Antarctica 350ml" class="item-image">
+                    <h3>Guaraná Antarctica 350ml</h3>
+                    <p>Refrigerante Guaraná Antarctica lata 350ml</p>
+                    <span>R$ 12,75</span>
+                    <button class="add-to-cart" data-name="Guaraná Antarctica 350ml" data-price="12.75" data-image="./img/cardápio_guarana_externa.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/Laranja-1.png" alt="Suco Natural One Laranja 300ml" class="item-image">
+                    <h3>Suco Natural One Laranja 300ml</h3>
+                    <p>Suco de laranja natural</p>
+                    <span>R$ 13,90</span>
+                    <button class="add-to-cart" data-name="Suco Natural One Laranja 300ml" data-price="13.90" data-image="./img/Laranja-1.png">Adicionar ao Carrinho</button>
+                </div>
+                <div class="item">
+                    <img src="./img/H2O_limao_thumb_639x324-100k.png" alt="H2OH! Limão 500ml" class="item-image">
+                    <h3>H2OH! Limão 500ml</h3>
+                    <p>Bebida com sabor de limão</p>
+                    <span>R$ 13,72</span>
+                    <button class="add-to-cart" data-name="H2OH! Limão 500ml" data-price="13.72" data-image="./img/H2O_limao_thumb_639x324-100k.png">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="cardapio-section">
+            <h2>Carrinho</h2>
+            <div id="cart-items"></div>
+            <p>Total: R$ <span id="total">0.00</span></p>
+            <button id="clear-cart">Limpar Carrinho</button>
+            <button id="checkout">Finalizar Compra</button>
+            <div id="payment-options" style="display: none;">
+                <h3>Forma de Pagamento</h3>
+                <button class="payment-method">Cartão de Crédito</button>
+                <button class="payment-method">PIX</button>
+                <button class="payment-method">Boleto</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.getElementById("navMenu");
+            const toggleTheme = document.getElementById("toggleTheme");
+            const addToCartButtons = document.querySelectorAll(".add-to-cart");
+            const cartItemsContainer = document.getElementById("cart-items");
+            const totalElement = document.getElementById("total");
+            const clearCartButton = document.getElementById("clear-cart");
+            const checkoutButton = document.getElementById("checkout");
+            const paymentOptions = document.getElementById("payment-options");
+            const searchInput = document.getElementById("search");
+            const items = document.querySelectorAll(".item");
+            const navLinks = document.querySelectorAll("nav ul li a");
+
+            let cart = [];
+
+            // Toggle mobile navigation
+            menuToggle.addEventListener("click", () => {
+                navMenu.classList.toggle("active");
+            });
+
+            // Close mobile nav when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    navMenu.classList.remove("active");
+                });
+            });
+
+            // Toggle dark/light theme
+            toggleTheme.addEventListener("click", () => {
+                document.body.classList.toggle("dark");
+                toggleTheme.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+            });
+            
+            // #############################################################
+            // ########### JAVASCRIPT DO CARRINHO - ATUALIZADO #############
+            // #############################################################
+
+            // Adicionar evento de clique aos botões
+            addToCartButtons.forEach(button => {
+                button.addEventListener("click", (e) => {
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    const image = e.target.dataset.image; // Pega a nova informação da imagem
+                    addToCart(name, price, image);
+                    e.target.classList.add("animate");
+                    setTimeout(() => e.target.classList.remove("animate"), 500);
+                });
+            });
+
+            function addToCart(name, price, image) {
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ name, price, image, quantity: 1 });
+                }
+                updateCart();
+            }
+
+            function removeFromCart(index) {
+                cart.splice(index, 1);
+                updateCart();
+            }
+            
+            function updateCart() {
+                cartItemsContainer.innerHTML = "";
+                let total = 0;
+                cart.forEach((item, index) => {
+                    const div = document.createElement("div");
+                    div.classList.add("cart-item");
+                    // Novo HTML para o item do carrinho, mais visual
+                    div.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; border-radius: 5px; margin-right: 15px; object-fit: cover;">
+                        <div style="flex-grow: 1;">
+                            <span style="font-weight: bold;">${item.name}</span>
+                            <div style="font-size: 0.9em; color: var(--text)">Qtd: ${item.quantity}</div>
+                        </div>
+                        <span style="min-width: 60px; text-align: right;">R$ ${(item.price * item.quantity).toFixed(2)}</span>
+                        <button class="remove-from-cart" data-index="${index}" style="background:none; border:none; color:red; font-size: 1.5em; cursor:pointer; margin-left: 10px;">&times;</button>
+                    `;
+                    cartItemsContainer.appendChild(div);
+                    total += item.price * item.quantity;
+                });
+                totalElement.textContent = total.toFixed(2);
+
+                // Adiciona o evento de clique para os novos botões de remover
+                document.querySelectorAll('.remove-from-cart').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const indexToRemove = parseInt(e.target.dataset.index);
+                        removeFromCart(indexToRemove);
+                    });
+                });
+            }
+
+            // Clear the cart
+            clearCartButton.addEventListener("click", () => {
+                cart = [];
+                updateCart();
+                paymentOptions.style.display = "none";
+            });
+
+            // Proceed to checkout
+            checkoutButton.addEventListener("click", () => {
+                if (cart.length > 0) {
+                    paymentOptions.style.display = "block";
+                } else {
+                    alert("Seu carrinho está vazio!");
+                }
+            });
+
+            // Handle payment method selection
+            const paymentMethods = document.querySelectorAll(".payment-method");
+            paymentMethods.forEach(method => {
+                method.addEventListener("click", () => {
+                    alert(`Pagamento selecionado: ${method.textContent}. Compra finalizada!`);
+                    cart = [];
+                    updateCart();
+                    paymentOptions.style.display = "none";
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener("keyup", (e) => {
+                const searchText = e.target.value.toLowerCase().trim();
+                items.forEach(item => {
+                    const name = item.querySelector("h3").textContent.toLowerCase();
+                    const desc = item.querySelector("p").textContent.toLowerCase();
+                    // Garante que o item está dentro de um .grid-container para manipulação correta
+                    const parentGrid = item.parentElement;
+                    if (name.includes(searchText) || desc.includes(searchText)) {
+                        item.style.display = "flex";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
